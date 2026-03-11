@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    Base href is replaced by `--base-href` argument in `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+
+  <!-- iOS meta tags & icons -->
+  <meta content="yes" name="mobile-web-app-capable">
+  <meta content="black" name="apple-mobile-web-app-status-bar-style">
+  <meta content="Rive Bug 615" name="apple-mobile-web-app-title">
+  <link href="icons/Icon-192.png" rel="apple-touch-icon">
+
+  <!-- Favicon -->
+  <link href="favicon.png" rel="icon" type="image/png">
+
+  <title>Rive Bug #615</title>
+  <link href="manifest.json" rel="manifest">
+</head>
+<body>
+  <script>
+    {{flutter_js}}
+    {{flutter_build_config}}
+
+    const version = {{flutter_service_worker_version}};
+
+    _flutter.loader.load({
+      serviceWorkerSettings: {
+        serviceWorkerUrl: "flutter_service_worker.js?v=" + version,
+        serviceWorkerVersion: version,
+      },
+      onEntrypointLoaded: async function(engineInitializer) {
+        const appRunner = await engineInitializer.initializeEngine();
+        await appRunner.runApp();
+      }
+    });
+  </script>
+</body>
+</html>
